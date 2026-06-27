@@ -1,0 +1,636 @@
+index.HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coca‑Cola | Destapa la felicidad</title>
+    <!-- Font Awesome (íconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            color: #1a1a1a;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        /* ===== BARRA SUPERIOR ===== */
+        .top-bar {
+            background: #000;
+            color: #fff;
+            font-size: 0.8rem;
+            padding: 6px 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .top-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        .top-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== NAVEGACIÓN ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+            background: #fff;
+            border-bottom: 2px solid #ed1c24;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i {
+            font-size: 2.4rem;
+            color: #ed1c24;
+        }
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ed1c24;
+            letter-spacing: 1px;
+        }
+        .logo span small {
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: #555;
+            display: block;
+            margin-top: -6px;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-weight: 600;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 3px;
+            background: #ed1c24;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ed1c24;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ed1c24;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #ed1c24 0%, #b01018 100%);
+            color: #fff;
+            padding: 70px 30px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "❄";
+            font-size: 18rem;
+            position: absolute;
+            right: -60px;
+            bottom: -60px;
+            opacity: 0.08;
+            transform: rotate(12deg);
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.15);
+        }
+        .hero h1 i {
+            font-size: 3rem;
+            margin: 0 10px;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin: 18px auto 30px;
+            opacity: 0.92;
+        }
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: #ed1c24;
+            padding: 14px 42px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            box-shadow: none;
+            margin-left: 12px;
+        }
+        .btn-outline:hover {
+            background: #fff;
+            color: #ed1c24;
+        }
+
+        /* ===== SECCIÓN GENÉRICA ===== */
+        section {
+            padding: 70px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        .section-title span {
+            color: #ed1c24;
+        }
+        .section-sub {
+            text-align: center;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== PRODUCTOS ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 35px;
+        }
+        .product-card {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 30px 20px 25px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid #eee;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(237, 28, 36, 0.15);
+            border-color: #ed1c24;
+        }
+        .product-card i {
+            font-size: 4rem;
+            color: #ed1c24;
+            margin-bottom: 12px;
+        }
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+        .product-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* ===== HISTORIA ===== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .history-grid .text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+        .history-grid .text h2 span {
+            color: #ed1c24;
+        }
+        .history-grid .text p {
+            color: #444;
+            margin-bottom: 14px;
+        }
+        .history-grid .image {
+            background: #ed1c24;
+            border-radius: 30px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 6rem;
+            box-shadow: 0 10px 30px rgba(237, 28, 36, 0.25);
+        }
+
+        /* ===== SOSTENIBILIDAD ===== */
+        .sostenibilidad {
+            background: #f2f2f2;
+            border-radius: 40px;
+            padding: 60px 40px;
+            margin-top: 20px;
+        }
+        .sostenibilidad .section-title {
+            margin-bottom: 30px;
+        }
+        .sost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .sost-item i {
+            font-size: 2.8rem;
+            color: #ed1c24;
+            margin-bottom: 10px;
+        }
+        .sost-item h4 {
+            font-size: 1.2rem;
+        }
+        .sost-item p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* ===== NOTICIAS ===== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .news-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #e8e8e8;
+            transition: 0.3s;
+        }
+        .news-card:hover {
+            border-color: #ed1c24;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        .news-card .tag {
+            display: inline-block;
+            background: #ed1c24;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .news-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+        .news-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .news-card a {
+            color: #ed1c24;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: #fafafa;
+            border-radius: 40px;
+            padding: 50px 40px;
+        }
+        .contacto-wrap .info i {
+            color: #ed1c24;
+            width: 30px;
+        }
+        .contacto-wrap .info p {
+            margin: 10px 0;
+        }
+        .contacto-wrap form input,
+        .contacto-wrap form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+        .contacto-wrap form input:focus,
+        .contacto-wrap form textarea:focus {
+            border-color: #ed1c24;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
+        }
+        .contacto-wrap form button {
+            background: #ed1c24;
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .contacto-wrap form button:hover {
+            background: #b01018;
+            transform: scale(1.02);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 50px 30px 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        footer .socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        footer .socials a {
+            color: #ccc;
+            transition: 0.3s;
+        }
+        footer .socials a:hover {
+            color: #ed1c24;
+            transform: scale(1.1);
+        }
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        footer .brand {
+            color: #ed1c24;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #fff;
+                padding: 20px 0;
+                gap: 16px;
+                text-align: center;
+                border-top: 2px solid #ed1c24;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero h1 i {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+            .contacto-wrap {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+            section {
+                padding: 50px 16px;
+            }
+            .sostenibilidad {
+                padding: 40px 20px;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .top-bar {
+                font-size: 0.7rem;
+                justify-content: center;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BARRA SUPERIOR ===== -->
+    <div class="top-bar">
+        <span><i class="fas fa-globe"></i> España | <i class="fas fa-map-marker-alt"></i> Encuentra tu tienda</span>
+        <span>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </span>
+    </div>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-glass-cheers"></i>
+            <span>Coca‑Cola <small>Destapa la felicidad</small></span>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#sostenibilidad">Sostenibilidad</a></li>
+            <li><a href="#noticias">Noticias</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <h1><i class="fas fa-glass-cheers"></i> Destapa la felicidad</h1>
+        <p>Refresca tu mundo con el sabor único de Coca‑Cola. Una experiencia que une generaciones desde 1886.</p>
+        <div>
+            <a href="#productos" class="btn">Descubre más</a>
+            <a href="#historia" class="btn btn-outline">Nuestra historia</a>
+        </div>
+    </header>
+
+    <!-- ===== PRODUCTOS ===== -->
+    <section id="productos">
+        <h2 class="section-title">Nuestros <span>productos</span></h2>
+        <p class="section-sub">Elige tu favorita. Siempre refrescante, siempre auténtica.</p>
+        <div class="product-grid">
+            <div class="product-card">
+                <i class="fas fa-wine-bottle"></i>
+                <h3>Coca‑Cola Original</h3>
+                <p>El sabor clásico que conquista el mundo desde 1886.</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-wine-bottle" style="color:#000;"></i>
+                <h3>Coca‑Cola Zero</h3>
+                <p>Todo el sabor, cero azúcar. La misma esencia.</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-wine-bottle" style="color:#2e8b57;"></i>
+                <h3>Coca‑Cola Light</h3>
+                <p>Refresco ligero con el inconfundible sabor Coca‑Cola.</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-cocktail"></i>
+                <h3>Fanta &amp; Sprite</h3>
+                <p>Más variedad para todos los momentos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HISTORIA ===== -->
+    <section id="historia">
+        <div class="history-grid">
+            <div class="text">
+                <h2>Más de <span>130 años</span> de historia</h2>
+                <p>Todo comenzó en 1886 en Atlanta, cuando el Dr. John Pemberton creó una bebida que cambiaría el mundo. Hoy, Coca‑Cola es mucho más que un refresco: es un símbolo de unión, felicidad y momentos compartidos.</p>
+                <p>Nuestro icónico color rojo y la tipografía Spencerian son reconocidos en cada rincón del planeta.[reference:0]</p>
+                <a href="#" class="btn" style="background:#ed1c24;color:#fff;margin-top:10px;display:inline-block;">Conoce más</a>
+            </div>
+            <div class="image">
+                <i class="fas fa-glass-cheers"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOSTENIBILIDAD ===== -->
+    <section id="sostenibilidad" class="sostenibilidad">
+        <h2 class="section-title">Compromiso con el <span>planeta</span></h2>
+        <p class="section-sub">Trabajamos para que cada sorbo sea más sostenible.</p>
+        <div class="sost-grid">
+            <div class="sost-item">
+                <i class="fas fa-recycle"></i>
+                <h4>Envases reciclables</h4>
+                <p>El 100% de nuestros envases son reciclables para 2030.</p>
+            </div>
+            <div class="sost-item">
+                <i class="fas fa-tint"></i>
+                <h4>Uso eficiente del agua</h4>
+                <p>Devolvemos a la naturaleza toda el agua que usamos.</p>
+            </div>
+            <div class="sost-item">
+                <i class="fas fa-leaf"></i>
+                <h4>Huella de carbono</h4>
+                <p>Reducimos emisiones en toda nuestra cadena de valor.</p>
+            </div>
+            <div class="sost-item">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h4>Comunidades</h4>
+                <p>Apoyamos a las comunidades donde operamos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NOTICIAS ===== -->
+    <section id="noticias">
+        <h2 class="section-title">Últimas <span>noticias</span></h2>
+        <p class="section-sub">Mantente al día con todo lo que pasa en el mundo Coca‑Cola.</p>
+        <div class="news-grid">
+            <div class="news-card">
+                <span class="tag">Innovación</span>
+                <h4>Nuevo envase 100% reciclable</h4>
+                <p>Presentamos nuestro nuevo diseño ecológico que reduce el plástico en un 30%.</p>
+                <a href="#">Leer más →</a>
+            </div>
+            <div class="news-card">
+                <span class="tag">Cultura</span>
+                <h4>Coca‑Cola cumple 140 años</h4>
+                <p>Celebramos más de un siglo de felicidad con una campaña global.</p>
+                <a href="#">Leer más →</a>
+            </div>
+            <div class="news-card">
+                <span class="tag">Deporte</span>
+                <h4>Patrocinio oficial de la Eurocopa</h4>
+                <p>Un año más, acompañamos a los mejores equipos de Europa.</p>
+                <a href="#">Leer más →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto">
+        <div class="contacto-wrap">
+            <div class="info">
+                <h2 style="font-size:2rem;margin-bottom:16px;">Hablemos</h2>
+                <p><i class="fas fa-map-marker-alt"></i> Madrid, España</p>
+                <p><i class="fas fa-phone"></i> +34 900 123 456</p>
+                <p><i class="fas fa-envelope"></i> hola@cocacola.es</p>
+                <p style="margin-top:20px;color:#666;">¿Tienes alguna pregunta? Escríbenos y te responderemos lo antes posible.</p>
+            </div>
+            <form>
+                <input type="text" placeholder="Nombre completo" required />
+                <input type="email" placeholder="Correo electrónico" required />
+                <textarea rows="4" placeholder="Tu mensaje..." required></textarea>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p>© 2026 <span class="brand">Coca‑Cola</span> · Todos los derechos
